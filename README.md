@@ -265,6 +265,20 @@ setup.sh                   runs on the Pi, one step at a time
   route isn't approved yet (section 3, step 5). On the Pi, `tailscale status`
   and `tailscale debug prefs` show what it advertises.
 
+## Removing it
+
+To give the Pi another job, take skidbladnir off but keep Raspberry Pi OS, its
+user, Wi-Fi and SSH. On the Pi:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Rev4N1/skidbladnir/main/uninstall.sh | sudo bash
+sudo reboot
+```
+
+It logs Tailscale out and removes it, the route advertiser, forwarding, the SSH
+firewall and the laptop-cable tweaks, and turns Bluetooth and the LED back on.
+Remove the machine from the Tailscale admin console afterwards.
+
 ## License
 
 [MIT](LICENSE)
